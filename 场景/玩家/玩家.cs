@@ -21,6 +21,8 @@ public partial class 玩家 : CharacterBody2D, I_状态机
     public Timer 提前跳跃计时器;
 
     public 状态机 状态机;
+
+    public 统计信息 统计信息;
     #endregion
 
     #region 重写Godot方法
@@ -40,6 +42,10 @@ public partial class 玩家 : CharacterBody2D, I_状态机
         攻击_2 = GetNode<CollisionShape2D>("动画精灵/攻击框/攻击_2");
         攻击_3 = GetNode<CollisionShape2D>("动画精灵/攻击框/攻击_3");
         攻击_1.Hide(); 攻击_2.Hide(); 攻击_3.Hide();
+        受击无敌时间 = GetNode<Timer>("受击无敌时间");
+        受击框 = GetNode<受击框>("动画精灵/受击框");
+
+        统计信息 = GetNode<统计信息>("统计信息");
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -117,6 +123,8 @@ public partial class 玩家 : CharacterBody2D, I_状态机
         攻击_1,
         攻击_2,
         攻击_3,
+        受击,
+        死亡
     }
 
     public E_状态[] 站在地面上的状态s =
@@ -221,6 +229,19 @@ public partial class 玩家 : CharacterBody2D, I_状态机
                 动画精灵.Position = new Vector2(8 * 动画精灵.Scale.X, -28);
                 break;
 
+            case E_状态.受击:
+                动画播放器.Play("受击");
+                统计信息.当前生命值 -= 待处理的伤害.伤害量;
+                Vector2 击退方向 = 待处理的伤害.伤害来源.GlobalPosition.DirectionTo(GlobalPosition);
+                Velocity = 击退方向 * 受击击退力度;//造成击退
+                待处理的伤害 = null;
+                break;
+
+            case E_状态.死亡:
+                受击无敌时间.Stop();
+                动画播放器.Play("死亡");
+                break;
+
         }
 
         动画精灵.Play();
@@ -229,6 +250,11 @@ public partial class 玩家 : CharacterBody2D, I_状态机
 
     public int 获取下一个状态(int 当前状态)
     {
+        if (统计信息.当前生命值 <= 0) return (int)E_状态.死亡;
+        else if (当前状态 == (int)E_状态.受击 && 状态机.当前状态持续时间 > 1)
+            return (int)E_状态.空闲;
+        else if (待处理的伤害 is not null) return (int)E_状态.受击;
+
         bool is能跳跃 = IsOnFloor() || 踏空跳跃计时器.TimeLeft > 0;
         bool is需要跳跃 = is能跳跃 && 提前跳跃计时器.TimeLeft > 0;
         if (is需要跳跃)
@@ -303,6 +329,11 @@ public partial class 玩家 : CharacterBody2D, I_状态机
                     return (int)E_状态.空闲;
                 break;
 
+            case E_状态.受击:
+                if (!动画播放器.IsPlaying())
+                    return (int)E_状态.空闲;
+                break;
+
         }
 
         return 当前状态;
@@ -310,6 +341,11 @@ public partial class 玩家 : CharacterBody2D, I_状态机
 
     public void 状态机_PhysicsProcess(int 当前状态, double delta)
     {
+        if (受击无敌时间.TimeLeft > 0)
+            动画精灵.Modulate = 动画精灵.Modulate with
+            { A = Mathf.Sin((float)Time.GetTicksMsec() / 20f) * 0.5f + 0.5f };
+        else 动画精灵.Modulate = 动画精灵.Modulate with { A = 1 };
+
         switch ((E_状态)当前状态)
         {
             case E_状态.空闲:
@@ -353,6 +389,11 @@ public partial class 玩家 : CharacterBody2D, I_状态机
                 站立(delta, GetGravity());
                 break;
 
+            case E_状态.受击:
+            case E_状态.死亡:
+                站立(delta, GetGravity());
+                break;
+
         }
 
         Is切换状态后第一帧 = false;
@@ -376,9 +417,24 @@ public partial class 玩家 : CharacterBody2D, I_状态机
     /// </summary>
     public bool Is需要执行连续攻击 = false;
 
-    public CollisionShape2D 攻击_1;
-    public CollisionShape2D 攻击_2;
-    public CollisionShape2D 攻击_3;
+    public CollisionShape2D 攻击_1, 攻击_2, 攻击_3;
+
+    public 伤害 待处理的伤害;
+    public int 受击击退力度 = 520;
+    public Timer 受击无敌时间;
+    public 受击框 受击框;
+    public void On_受击框_受击(Node2D 攻击者)
+    {
+        待处理的伤害 = new 伤害(1, 攻击者);
+        受击无敌时间.Start();
+        受击框.SetDeferred(Area2D.PropertyName.Monitorable, false);
+    }
+    public void On_受击无敌时间_Timeout() => 受击框.Monitorable = true;
+
+    public void 死亡()
+    {
+        GD.Print("啊~ 我死了~");
+    }
     #endregion
 
 }

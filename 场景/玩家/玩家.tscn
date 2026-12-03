@@ -6,6 +6,23 @@
 [ext_resource type="Texture2D" uid="uid://bjxkoo40kyvfw" path="res://资源/generic_char_v0.2/generic_char_v0.2/png/green/char_green_2.png" id="3_63w52"]
 [ext_resource type="Script" uid="uid://cg8hxid2h3ebs" path="res://类/战斗相关/受击框.cs" id="4_2pnob"]
 [ext_resource type="Script" uid="uid://dnc3tcucc767l" path="res://类/战斗相关/攻击框.cs" id="4_gpyyr"]
+[ext_resource type="Script" uid="uid://bm8won1clbgc8" path="res://类/战斗相关/统计信息.cs" id="7_qpola"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuv51"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(0, 280, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvmuh"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(56, 280, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2tg31"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(112, 280, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gw5yf"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(168, 280, 56, 56)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o2saa"]
 atlas = ExtResource("1_o2saa")
@@ -102,6 +119,54 @@ region = Rect2(336, 224, 56, 56)
 [sub_resource type="AtlasTexture" id="AtlasTexture_uw4pb"]
 atlas = ExtResource("3_63w52")
 region = Rect2(392, 224, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebe3r"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(0, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdnss"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(56, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jl8qr"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(112, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tkn5m"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(168, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xsfr"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(224, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_525j1"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(280, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1p455"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(336, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8h8t"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(392, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mw4xb"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(0, 392, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8n8uh"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(56, 392, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhs7t"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(112, 392, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p65ay"]
+atlas = ExtResource("1_o2saa")
+region = Rect2(168, 392, 56, 56)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k24br"]
 atlas = ExtResource("3_63w52")
@@ -211,6 +276,23 @@ region = Rect2(56, 168, 56, 56)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_tuv51")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvmuh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2tg31")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gw5yf")
+}],
+"loop": 0,
+"name": &"受击",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_o2saa")
 }, {
 "duration": 1.0,
@@ -299,6 +381,47 @@ animations = [{
 }],
 "loop": 0,
 "name": &"攻击_3",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebe3r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdnss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jl8qr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkn5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xsfr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_525j1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1p455")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8h8t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mw4xb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8n8uh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhs7t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p65ay")
+}],
+"loop": 0,
+"name": &"死亡",
 "speed": 10.0
 }, {
 "frames": [{
@@ -435,7 +558,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:Is能连续攻击")
+tracks/0/path = NodePath("动画精灵/攻击框/攻击_1:disabled")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -447,7 +570,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("动画精灵/攻击框/攻击_1:disabled")
+tracks/1/path = NodePath("动画精灵/攻击框/攻击_1:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -459,7 +582,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("动画精灵/攻击框/攻击_1:visible")
+tracks/2/path = NodePath("动画精灵/攻击框/攻击_2:disabled")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -471,7 +594,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("动画精灵/攻击框/攻击_2:disabled")
+tracks/3/path = NodePath("动画精灵/攻击框/攻击_2:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -483,7 +606,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("动画精灵/攻击框/攻击_2:visible")
+tracks/4/path = NodePath("动画精灵/攻击框/攻击_3:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -495,7 +618,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("动画精灵/攻击框/攻击_3:visible")
+tracks/5/path = NodePath("动画精灵/攻击框/攻击_3:disabled")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -507,7 +630,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("动画精灵/攻击框/攻击_3:disabled")
+tracks/6/path = NodePath("动画精灵/受击框:monitorable")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -515,6 +638,22 @@ tracks/6/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_kq13l"]
+resource_name = "受击"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("动画精灵:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"受击"]
 }
 
 [sub_resource type="Animation" id="Animation_2pksg"]
@@ -569,7 +708,7 @@ tracks/2/path = NodePath("动画精灵/攻击框/攻击_1:disabled")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.6),
+"times": PackedFloat32Array(0.2, 0.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -581,7 +720,7 @@ tracks/3/path = NodePath("动画精灵/攻击框/攻击_1:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.6),
+"times": PackedFloat32Array(0.2, 0.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -589,7 +728,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_cvmuh"]
 resource_name = "攻击_2"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -685,7 +824,7 @@ tracks/3/path = NodePath("动画精灵/攻击框/攻击_3:disabled")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.8),
+"times": PackedFloat32Array(0.2, 0.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -697,10 +836,52 @@ tracks/4/path = NodePath("动画精灵/攻击框/攻击_3:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.8),
+"times": PackedFloat32Array(0.2, 0.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_sp07r"]
+resource_name = "死亡"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("动画精灵:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"死亡"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("动画精灵/受击框:monitorable")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"死亡"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_cx2mw"]
@@ -958,10 +1139,12 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_v4cha"]
 _data = {
 &"RESET": SubResource("Animation_gpyyr"),
+&"受击": SubResource("Animation_kq13l"),
 &"奔跑": SubResource("Animation_2pksg"),
 &"攻击_1": SubResource("Animation_tuv51"),
 &"攻击_2": SubResource("Animation_cvmuh"),
 &"攻击_3": SubResource("Animation_2tg31"),
+&"死亡": SubResource("Animation_sp07r"),
 &"滑墙": SubResource("Animation_cx2mw"),
 &"空闲": SubResource("Animation_o2saa"),
 &"跳跃上升": SubResource("Animation_63w52"),
@@ -972,15 +1155,14 @@ _data = {
 [node name="玩家" type="CharacterBody2D" unique_id=193318640]
 collision_layer = 2
 script = ExtResource("1_v4cha")
+"Is能尝试连续攻击" = true
 metadata/_edit_lock_ = true
 
 [node name="动画精灵" type="AnimatedSprite2D" parent="." unique_id=1871224212]
 position = Vector2(0, -28)
 sprite_frames = SubResource("SpriteFrames_d6f17")
-animation = &"攻击_1"
+animation = &"受击"
 autoplay = "空闲"
-frame = 5
-frame_progress = 1.0
 
 [node name="滑墙手" type="RayCast2D" parent="动画精灵" unique_id=1114906979]
 position = Vector2(0, 2)
@@ -1027,6 +1209,7 @@ shape = SubResource("RectangleShape2D_2pnob")
 debug_color = Color(0, 0.9019608, 0.05490196, 0.41960785)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2084795479]
+visible = false
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_o2saa")
 
@@ -1045,3 +1228,14 @@ one_shot = true
 [node name="状态机" type="Node" parent="." unique_id=790044956]
 script = ExtResource("3_2pksg")
 metadata/_custom_type_script = "uid://b2vwono5egeyu"
+
+[node name="统计信息" type="Node" parent="." unique_id=281354464]
+script = ExtResource("7_qpola")
+"最大生命值" = 10
+metadata/_custom_type_script = "uid://bm8won1clbgc8"
+
+[node name="受击无敌时间" type="Timer" parent="." unique_id=204553803]
+one_shot = true
+
+[connection signal="受击" from="动画精灵/受击框" to="." method="On_受击框_受击"]
+[connection signal="timeout" from="受击无敌时间" to="." method="On_受击无敌时间_Timeout"]

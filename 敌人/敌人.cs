@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections;
 using System.Threading.Tasks;
 
 [GlobalClass]
@@ -9,6 +10,7 @@ public partial class 敌人 : CharacterBody2D, I_状态机
     public AnimatedSprite2D 动画精灵;
     public AnimationPlayer 动画播放器;
     public 状态机 状态机;
+    public 统计信息 统计信息;
     #endregion
 
     #region 重写Godot方法
@@ -17,6 +19,7 @@ public partial class 敌人 : CharacterBody2D, I_状态机
         动画精灵 = GetNode<AnimatedSprite2D>("动画精灵");
         动画播放器 = GetNode<AnimationPlayer>("动画播放器");
         状态机 = GetNode<状态机>("状态机");
+        统计信息 = GetNode<统计信息>("统计信息");
     }
     #endregion
 
@@ -39,12 +42,12 @@ public partial class 敌人 : CharacterBody2D, I_状态机
                 Set方向_延时(value);
                 return;
             }
-            
+
             field = value;
             动画精灵.Scale = new Vector2(-(int)value, 动画精灵.Scale.Y);
         }
     } = E_方向.左;
-    private async void Set方向_延时(E_方向 value)
+    public async void Set方向_延时(E_方向 value)
     {
         await ToSignal(this, SignalName.Ready);
         方向 = value;
@@ -72,5 +75,11 @@ public partial class 敌人 : CharacterBody2D, I_状态机
     public virtual void 切换状态(int 当前状态, int 下一个状态) { throw new NotImplementedException(); }
     #endregion
 
+    #region 战斗相关
+    public virtual void 死亡()
+    {
+        QueueFree();
+    }
+    #endregion
 
 }

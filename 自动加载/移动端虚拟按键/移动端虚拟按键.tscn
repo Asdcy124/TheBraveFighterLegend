@@ -5,6 +5,7 @@
 [node name="移动端虚拟按键" type="CanvasLayer" unique_id=1882640313]
 
 [node name="VirtualJoystick" type="VirtualJoystick" parent="." unique_id=1905503589]
+modulate = Color(1, 1, 1, 0.39215687)
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -17,6 +18,7 @@ action_up = &"移动_上"
 action_down = &"移动_下"
 
 [node name="Control" type="Control" parent="." unique_id=1117851994]
+modulate = Color(1, 1, 1, 0.39215687)
 layout_mode = 3
 anchors_preset = 3
 anchor_left = 1.0
@@ -32,6 +34,13 @@ grow_vertical = 0
 metadata/_edit_group_ = true
 
 [node name="TouchScreenButton" type="TouchScreenButton" parent="Control" unique_id=1781689608]
+position = Vector2(16, -42)
 scale = Vector2(0.5, 0.5)
 texture_normal = ExtResource("1_ndpdm")
 action = "跳跃"
+
+[node name="TouchScreenButton2" type="TouchScreenButton" parent="Control" unique_id=1377910009]
+position = Vector2(-50, -2)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("1_ndpdm")
+action = "攻击"

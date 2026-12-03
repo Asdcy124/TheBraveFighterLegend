@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dnc3tcucc767l" path="res://类/战斗相关/攻击框.cs" id="2_18uvf"]
 [ext_resource type="Script" uid="uid://b2vwono5egeyu" path="res://类/状态机/状态机.cs" id="2_di0qx"]
 [ext_resource type="Script" uid="uid://cg8hxid2h3ebs" path="res://类/战斗相关/受击框.cs" id="3_5qadw"]
+[ext_resource type="Script" uid="uid://bm8won1clbgc8" path="res://类/战斗相关/统计信息.cs" id="5_5qadw"]
 
 [node name="敌人" type="CharacterBody2D" unique_id=754477548]
 collision_layer = 4
@@ -17,7 +18,7 @@ collision_mask = 8
 script = ExtResource("2_18uvf")
 metadata/_custom_type_script = "uid://dnc3tcucc767l"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="动画精灵/攻击框" unique_id=112739014]
+[node name="攻击框默认碰撞形状" type="CollisionShape2D" parent="动画精灵/攻击框" unique_id=112739014]
 debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="受击框" type="Area2D" parent="动画精灵" unique_id=697876655]
@@ -26,7 +27,7 @@ collision_mask = 0
 script = ExtResource("3_5qadw")
 metadata/_custom_type_script = "uid://cg8hxid2h3ebs"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="动画精灵/受击框" unique_id=1866806714]
+[node name="受击框默认碰撞形状" type="CollisionShape2D" parent="动画精灵/受击框" unique_id=1866806714]
 debug_color = Color(0, 0.9019608, 0.05490196, 0.41960785)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=22714472]
@@ -36,3 +37,7 @@ debug_color = Color(0, 0.9019608, 0.05490196, 0.41960785)
 [node name="状态机" type="Node" parent="." unique_id=836009627]
 script = ExtResource("2_di0qx")
 metadata/_custom_type_script = "uid://b2vwono5egeyu"
+
+[node name="统计信息" type="Node" parent="." unique_id=1579194271]
+script = ExtResource("5_5qadw")
+metadata/_custom_type_script = "uid://bm8won1clbgc8"

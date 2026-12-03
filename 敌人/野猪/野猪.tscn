@@ -102,9 +102,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_26vjq")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"受击",
-"speed": 6.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -183,9 +183,48 @@ size = Vector2(33, 7)
 [sub_resource type="CircleShape2D" id="CircleShape2D_n67xy"]
 radius = 14.035668
 
+[sub_resource type="Animation" id="Animation_n67xy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("动画精灵:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"奔跑"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("动画精灵/攻击框:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("动画精灵/受击框:monitorable")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
 [sub_resource type="Animation" id="Animation_drhwj"]
 resource_name = "受击"
-length = 0.00999999999999999
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -197,6 +236,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [&"受击"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("动画精灵/攻击框:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
 }
 
 [sub_resource type="Animation" id="Animation_jlt24"]
@@ -213,6 +264,72 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [&"奔跑"]
+}
+
+[sub_resource type="Animation" id="Animation_usn1x"]
+resource_name = "死亡"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("动画精灵:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"受击"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("动画精灵:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("动画精灵/攻击框:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("动画精灵/受击框:monitorable")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"死亡"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_yjiwj"]
@@ -249,8 +366,10 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_n67xy"]
 _data = {
+&"RESET": SubResource("Animation_n67xy"),
 &"受击": SubResource("Animation_drhwj"),
 &"奔跑": SubResource("Animation_jlt24"),
+&"死亡": SubResource("Animation_usn1x"),
 &"空闲": SubResource("Animation_yjiwj"),
 &"行走": SubResource("Animation_xkais")
 }
@@ -263,8 +382,7 @@ position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_xh1ki")
 animation = &"奔跑"
 autoplay = "空闲"
-frame = 5
-frame_progress = 0.14265223
+frame_progress = 0.65115446
 
 [node name="墙体检测" type="RayCast2D" parent="动画精灵" index="0" unique_id=281039812]
 position = Vector2(-11, 2)
@@ -279,21 +397,26 @@ position = Vector2(-11, 2)
 target_position = Vector2(-85, 0)
 collision_mask = 3
 
-[node name="CollisionShape2D" parent="动画精灵/攻击框" parent_id_path=PackedInt32Array(95062734) index="0" unique_id=112739014]
+[node name="攻击框默认碰撞形状" parent="动画精灵/攻击框" parent_id_path=PackedInt32Array(95062734) index="0" unique_id=112739014]
 position = Vector2(-6, 6)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_18uvf")
+disabled = true
 
-[node name="CollisionShape2D" parent="动画精灵/受击框" parent_id_path=PackedInt32Array(697876655) index="0" unique_id=1866806714]
+[node name="受击框" parent="动画精灵" index="4" unique_id=697876655]
+visible = false
+
+[node name="受击框默认碰撞形状" parent="动画精灵/受击框" index="0" unique_id=1866806714]
 position = Vector2(-2, 3)
 shape = SubResource("CircleShape2D_5qadw")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="动画精灵/受击框" parent_id_path=PackedInt32Array(697876655) index="1" unique_id=576296100]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="动画精灵/受击框" index="1" unique_id=576296100]
 position = Vector2(-2.5, 6.5)
 shape = SubResource("RectangleShape2D_jlt24")
 debug_color = Color(0, 0.9019608, 0.05490196, 0.41960785)
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=22714472]
+visible = false
 position = Vector2(0, -13)
 shape = SubResource("CircleShape2D_n67xy")
 debug_color = Color(0, 0.6, 0.7019608, 0.41960785)
@@ -304,5 +427,8 @@ libraries/ = SubResource("AnimationLibrary_n67xy")
 [node name="冷静计时器" type="Timer" parent="." index="4" unique_id=714344288]
 wait_time = 2.5
 one_shot = true
+
+[node name="统计信息" parent="." index="5" unique_id=1579194271]
+"最大生命值" = 5
 
 [connection signal="受击" from="动画精灵/受击框" to="." method="On_受击框_受击"]
