@@ -438,3 +438,4 @@ public partial class 玩家 : CharacterBody2D, I_状态机
     #endregion
 
 }
+// 经过第11集的石山洗礼之后, 代码已然不能用臃肿来形容

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://5trex7fus2t5" path="res://资源/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/Mob/Boar/Run/Run-Sheet.png" id="3_jlt24"]
 [ext_resource type="Texture2D" uid="uid://nn1xlapgxh7h" path="res://资源/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/Mob/Boar/Idle/Idle-Sheet.png" id="4_yjiwj"]
 [ext_resource type="Texture2D" uid="uid://we2nlrekossy" path="res://资源/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/Mob/Boar/Walk/Walk-Base-Sheet.png" id="5_xkais"]
+[ext_resource type="PackedScene" uid="uid://bty4wubib7v6m" path="res://场景/UI/状态面板.tscn" id="7_yjiwj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n67xy"]
 atlas = ExtResource("2_drhwj")
@@ -430,5 +431,13 @@ one_shot = true
 
 [node name="统计信息" parent="." index="5" unique_id=1579194271]
 "最大生命值" = 5
+
+[node name="状态面板" parent="." index="6" unique_id=926067986 node_paths=PackedStringArray("统计信息") instance=ExtResource("7_yjiwj")]
+offset_left = -29.0
+offset_top = -60.0
+offset_right = 59.0
+offset_bottom = -34.0
+"统计信息" = NodePath("../统计信息")
+"Is需要显示头像" = false
 
 [connection signal="受击" from="动画精灵/受击框" to="." method="On_受击框_受击"]

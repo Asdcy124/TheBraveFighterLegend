@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cg8hxid2h3ebs" path="res://类/战斗相关/受击框.cs" id="4_2pnob"]
 [ext_resource type="Script" uid="uid://dnc3tcucc767l" path="res://类/战斗相关/攻击框.cs" id="4_gpyyr"]
 [ext_resource type="Script" uid="uid://bm8won1clbgc8" path="res://类/战斗相关/统计信息.cs" id="7_qpola"]
+[ext_resource type="PackedScene" uid="uid://bty4wubib7v6m" path="res://场景/UI/状态面板.tscn" id="8_dmjsp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuv51"]
 atlas = ExtResource("1_o2saa")
@@ -642,7 +643,7 @@ tracks/6/keys = {
 
 [sub_resource type="Animation" id="Animation_kq13l"]
 resource_name = "受击"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1236,6 +1237,15 @@ metadata/_custom_type_script = "uid://bm8won1clbgc8"
 
 [node name="受击无敌时间" type="Timer" parent="." unique_id=204553803]
 one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1215153185]
+
+[node name="状态面板" parent="CanvasLayer" unique_id=926067986 node_paths=PackedStringArray("统计信息") instance=ExtResource("8_dmjsp")]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 93.0
+offset_bottom = 31.0
+"统计信息" = NodePath("../../统计信息")
 
 [connection signal="受击" from="动画精灵/受击框" to="." method="On_受击框_受击"]
 [connection signal="timeout" from="受击无敌时间" to="." method="On_受击无敌时间_Timeout"]
