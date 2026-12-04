@@ -1,6 +1,7 @@
 using Godot;
 using System;
 
+[GlobalClass]
 public partial class 玩家 : CharacterBody2D, I_状态机
 {
     #region 子节点
@@ -46,6 +47,8 @@ public partial class 玩家 : CharacterBody2D, I_状态机
         受击框 = GetNode<受击框>("动画精灵/受击框");
 
         统计信息 = GetNode<统计信息>("统计信息");
+
+        交互按钮 = GetNode<Button>("CanvasLayer/交互按钮");
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -58,6 +61,9 @@ public partial class 玩家 : CharacterBody2D, I_状态机
         //攻击
         if (@event.IsActionPressed("攻击") && Is能尝试连续攻击)
             Is需要执行连续攻击 = true;
+
+        if (@event.IsActionReleased("交互") && 当前交互对象 is not null)
+            当前交互对象.发射交互触发信号();
     }
 
     #endregion
@@ -93,7 +99,6 @@ public partial class 玩家 : CharacterBody2D, I_状态机
             动画精灵.Scale = new Vector2(左右移动 < 0 ? -1 : 1, 动画精灵.Scale.Y);
         #endregion
     }
-
     public void 站立(double delta, Vector2 重力)
     {
         Vector2 速度矢量 = Velocity;
@@ -107,24 +112,28 @@ public partial class 玩家 : CharacterBody2D, I_状态机
         MoveAndSlide();
     }
 
+    public void 滑铲(double delta)
+    {
+        Velocity = Velocity with
+        {
+            X = 动画精灵.Scale.X * 256,
+            Y = Velocity.Y + GetGravity().Y * (float)delta
+        };
+        MoveAndSlide();
+    }
+
     #endregion
 
     #region 状态机
     public enum E_状态
     {
-        空闲,
-        奔跑,
-        跳跃上升,
-        跳跃下落,
-        跳跃着陆,
-        滑墙,
-        蹬墙跳,
+        空闲, 奔跑,
+        跳跃上升, 跳跃下落, 跳跃着陆,
+        滑墙, 蹬墙跳,
 
-        攻击_1,
-        攻击_2,
-        攻击_3,
-        受击,
-        死亡
+        攻击_1, 攻击_2, 攻击_3,
+        受击, 死亡,
+        滑铲开始, 滑铲中, 滑铲结束
     }
 
     public E_状态[] 站在地面上的状态s =
@@ -176,7 +185,6 @@ public partial class 玩家 : CharacterBody2D, I_状态机
             case E_状态.空闲:
                 动画播放器.Play("空闲");
                 break;
-
             case E_状态.奔跑:
                 动画播放器.Play("奔跑");
                 break;
@@ -188,13 +196,11 @@ public partial class 玩家 : CharacterBody2D, I_状态机
                 踏空跳跃计时器.Stop();
                 提前跳跃计时器.Stop();
                 break;
-
             case E_状态.跳跃下落:
                 动画播放器.Play("跳跃下落");
                 if (站在地面上的状态s.Contains((E_状态)当前状态))
                     踏空跳跃计时器.Start();
                 break;
-
             case E_状态.跳跃着陆:
                 动画播放器.Play("跳跃着陆");
                 break;
@@ -204,7 +210,6 @@ public partial class 玩家 : CharacterBody2D, I_状态机
                 动画精灵.Position = new Vector2(6 * GetWallNormal().X, -24);
                 Velocity = new Vector2(Velocity.X, Velocity.Y / 5);
                 break;
-
             case E_状态.蹬墙跳:
                 //类似跳跃
                 动画播放器.Play("跳跃上升");
@@ -236,12 +241,25 @@ public partial class 玩家 : CharacterBody2D, I_状态机
                 Velocity = 击退方向 * 受击击退力度;//造成击退
                 待处理的伤害 = null;
                 break;
-
             case E_状态.死亡:
+                剩余无敌时间 = 0;
                 受击无敌时间.Stop();
                 动画播放器.Play("死亡");
+
+                当前交互对象 = null;
+                交互按钮.Hide();
                 break;
 
+            case E_状态.滑铲开始:
+                动画播放器.Play("滑铲开始");
+                开启无敌时间(1);
+                break;
+            case E_状态.滑铲中:
+                动画播放器.Play("滑铲中");
+                break;
+            case E_状态.滑铲结束:
+                动画播放器.Play("滑铲结束");
+                break;
         }
 
         动画精灵.Play();
@@ -250,6 +268,7 @@ public partial class 玩家 : CharacterBody2D, I_状态机
 
     public int 获取下一个状态(int 当前状态)
     {
+        #region 优先处理
         if (统计信息.当前生命值 <= 0) return (int)E_状态.死亡;
         else if (当前状态 == (int)E_状态.受击 && 状态机.当前状态持续时间 > 1)
             return (int)E_状态.空闲;
@@ -264,12 +283,15 @@ public partial class 玩家 : CharacterBody2D, I_状态机
 
         float 左右移动 = Input.GetAxis("移动_左", "移动_右");
         bool is奔跑 = 左右移动 != 0 || Velocity.X != 0;
+        #endregion
 
         switch ((E_状态)当前状态)
         {
             case E_状态.空闲:
                 if (Input.IsActionJustPressed("攻击"))
                     return (int)E_状态.攻击_1;
+                else if (Input.IsActionJustPressed("滑铲"))
+                    return (int)E_状态.滑铲开始;
                 else if (is奔跑)
                     return (int)E_状态.奔跑;
                 break;
@@ -277,6 +299,8 @@ public partial class 玩家 : CharacterBody2D, I_状态机
             case E_状态.奔跑:
                 if (Input.IsActionJustPressed("攻击"))
                     return (int)E_状态.攻击_1;
+                else if (Input.IsActionJustPressed("滑铲"))
+                    return (int)E_状态.滑铲开始;
                 else if (!is奔跑)
                     return (int)E_状态.空闲;
                 break;
@@ -334,6 +358,19 @@ public partial class 玩家 : CharacterBody2D, I_状态机
                     return (int)E_状态.空闲;
                 break;
 
+            case E_状态.滑铲开始:
+                if (!动画播放器.IsPlaying())
+                    return (int)E_状态.滑铲中;
+                break;
+            case E_状态.滑铲中:
+                if (状态机.当前状态持续时间 > 0.5 || IsOnWall())
+                    return (int)E_状态.滑铲结束;
+                break;
+            case E_状态.滑铲结束:
+                if (!动画播放器.IsPlaying())
+                    return (int)E_状态.空闲;
+                break;
+
         }
 
         return 当前状态;
@@ -341,6 +378,7 @@ public partial class 玩家 : CharacterBody2D, I_状态机
 
     public void 状态机_PhysicsProcess(int 当前状态, double delta)
     {
+        if (剩余无敌时间 > 0) 剩余无敌时间 -= delta;
         if (受击无敌时间.TimeLeft > 0)
             动画精灵.Modulate = 动画精灵.Modulate with
             { A = Mathf.Sin((float)Time.GetTicksMsec() / 20f) * 0.5f + 0.5f };
@@ -394,6 +432,14 @@ public partial class 玩家 : CharacterBody2D, I_状态机
                 站立(delta, GetGravity());
                 break;
 
+            case E_状态.滑铲开始:
+            case E_状态.滑铲中:
+                滑铲(delta);
+                break;
+            case E_状态.滑铲结束:
+                站立(delta, GetGravity());
+                break;
+
         }
 
         Is切换状态后第一帧 = false;
@@ -428,13 +474,53 @@ public partial class 玩家 : CharacterBody2D, I_状态机
         待处理的伤害 = new 伤害(1, 攻击者);
         受击无敌时间.Start();
         受击框.SetDeferred(Area2D.PropertyName.Monitorable, false);
+        受击框.Hide();
     }
-    public void On_受击无敌时间_Timeout() => 受击框.Monitorable = true;
+    public void On_受击无敌时间_Timeout()
+    {
+        if (剩余无敌时间 > 0)
+            return;
+
+        受击框.Monitorable = true;
+        受击框.Show();
+    }
+
+    public double 剩余无敌时间
+    {
+        get;
+        set
+        {
+            field = Math.Max(0, value);
+            if (field == 0)
+            {
+                if (受击无敌时间.TimeLeft > 0)
+                    return;
+                受击框.Show();
+                受击框.Monitorable = true;
+            }
+        }
+    }
+    public void 开启无敌时间(double 持续时间)
+    {
+        剩余无敌时间 = Math.Max(剩余无敌时间, 持续时间);
+        受击框.Hide();
+        受击框.Monitorable = false;
+    }
 
     public void 死亡()
     {
+        剩余无敌时间 = 0;
+        受击无敌时间.Stop();
+        受击框.Monitorable = false;
+        受击框.Hide();
         GD.Print("啊~ 我死了~");
     }
+    #endregion
+
+    #region 交互
+    public 交互 当前交互对象;
+    public Button 交互按钮;
+    public void On_交互按钮_ButtonUp() => 当前交互对象?.发射交互触发信号();
     #endregion
 
 }

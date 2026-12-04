@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://go6siwrdxg35" path="res://资源/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/自制/树林.png" id="6_fh1cb"]
 [ext_resource type="Texture2D" uid="uid://but2jx4qqhw8t" path="res://资源/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/Assets/Tiles.png" id="7_knhg3"]
 [ext_resource type="PackedScene" uid="uid://du1go1awk8wpu" path="res://敌人/野猪/野猪.tscn" id="9_u1a0x"]
+[ext_resource type="Script" uid="uid://dgmxu7lnsefp1" path="res://类/其他/交互.cs" id="10_7gg70"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0jjxs"]
 texture = ExtResource("1_g47tw")
@@ -357,6 +358,10 @@ sources/0 = SubResource("TileSetAtlasSource_0jjxs")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rx6n1"]
 size = Vector2(30, 32)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d6f17"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u7ipl"]
+
 [node name="游戏场景" type="Node2D" unique_id=1006751308]
 script = ExtResource("1_uqjd0")
 metadata/_edit_lock_ = true
@@ -644,5 +649,26 @@ position = Vector2(581, -222)
 
 [node name="野猪3" parent="敌人" unique_id=705620493 instance=ExtResource("9_u1a0x")]
 position = Vector2(114, -93)
+
+[node name="交互对象" type="Node2D" parent="." unique_id=786810129]
+
+[node name="树丛" type="Area2D" parent="交互对象" unique_id=1944978051]
+position = Vector2(944, 118)
+script = ExtResource("10_7gg70")
+metadata/_custom_type_script = "uid://dgmxu7lnsefp1"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="交互对象/树丛" unique_id=446792501]
+shape = SubResource("RectangleShape2D_d6f17")
+metadata/_edit_lock_ = true
+
+[node name="蘑菇" type="Area2D" parent="交互对象" unique_id=794894275]
+position = Vector2(1062, 69)
+script = ExtResource("10_7gg70")
+metadata/_custom_type_script = "uid://dgmxu7lnsefp1"
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="交互对象/蘑菇" unique_id=18295649]
+shape = SubResource("RectangleShape2D_u7ipl")
 
 [connection signal="body_entered" from="测试传送" to="." method="On_测试传送_BodyEntered"]
