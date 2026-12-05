@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://brrcthapgda3m"]
+
+[ext_resource type="Script" uid="uid://bjhv32vqn5n6q" path="res://类/其他/传送器.cs" id="1_iyc2c"]
+[ext_resource type="Texture2D" uid="uid://cc7lcv2vvgbyf" path="res://资源/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/Assets/Buildings.png" id="2_0i5h0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d6f17"]
+size = Vector2(49, 62)
+
+[node name="矿井大门" type="Area2D" unique_id=600861908]
+script = ExtResource("1_iyc2c")
+metadata/_custom_type_script = "uid://bjhv32vqn5n6q"
+
+[node name="Buildings" type="Sprite2D" parent="." unique_id=1501451504]
+texture = ExtResource("2_0i5h0")
+region_enabled = true
+region_rect = Rect2(272, 208, 128, 160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1441678652]
+position = Vector2(-4.5, 16)
+shape = SubResource("RectangleShape2D_d6f17")

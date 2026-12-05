@@ -34,7 +34,7 @@ public partial class 交互 : Area2D
     }
 
     [Signal] public delegate void 交互触发EventHandler();
-    public void 发射交互触发信号()
+    public virtual void 发射交互触发信号()
     {
         GD.Print($"[交互]: {Name}");
         this.EmitSignal(SignalName.交互触发);

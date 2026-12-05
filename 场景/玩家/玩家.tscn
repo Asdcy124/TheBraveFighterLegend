@@ -712,6 +712,18 @@ tracks/6/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("动画精灵:speed_scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
 
 [sub_resource type="Animation" id="Animation_kq13l"]
 resource_name = "受击"
@@ -744,6 +756,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [&"奔跑"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("动画精灵:speed_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
 }
 
 [sub_resource type="Animation" id="Animation_tuv51"]
@@ -1324,7 +1348,7 @@ metadata/_edit_lock_ = true
 [node name="动画精灵" type="AnimatedSprite2D" parent="." unique_id=1871224212]
 position = Vector2(0, -25)
 sprite_frames = SubResource("SpriteFrames_d6f17")
-animation = &"死亡"
+animation = &"奔跑"
 autoplay = "空闲"
 
 [node name="滑墙手" type="RayCast2D" parent="动画精灵" unique_id=1114906979]
