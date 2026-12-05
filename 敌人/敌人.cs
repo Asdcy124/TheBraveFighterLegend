@@ -16,6 +16,8 @@ public partial class 敌人 : CharacterBody2D, I_状态机
     #region 重写Godot方法
     public override void _Ready()
     {
+        AddToGroup("敌人");
+
         动画精灵 = GetNode<AnimatedSprite2D>("动画精灵");
         动画播放器 = GetNode<AnimationPlayer>("动画播放器");
         状态机 = GetNode<状态机>("状态机");

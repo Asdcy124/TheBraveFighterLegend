@@ -1,5 +1,7 @@
 using Godot;
+using Godot.Collections;
 using System;
+using System.Linq;
 
 public partial class 游戏场景 : Node2D
 {
@@ -16,5 +18,27 @@ public partial class 游戏场景 : Node2D
         GetNode<玩家>("玩家").GlobalPosition = 目标位置;
         GetNode<Camera2D>("玩家/主相机").ResetSmoothing();
         GetNode<Camera2D>("玩家/主相机").ForceUpdateScroll();
+    }
+
+    public Dictionary 转为字典()
+    {
+        Array<NodePath> 敌人Array = new Array<NodePath>();
+        foreach (Node node in GetTree().GetNodesInGroup("敌人"))
+            if (node is 敌人 敌人)
+            {
+                GD.Print(敌人.Name);
+                敌人Array.Add(GetPathTo(敌人));//!!!!!注意是Add()
+            }
+
+        return new Dictionary { { "敌人Array", 敌人Array } };
+    }
+
+    public void 载入字典(Dictionary 载入的字典)
+    {
+        Array<NodePath> 敌人Array = 载入的字典["敌人Array"].As<Array<NodePath>>();
+        foreach (Node node in GetTree().GetNodesInGroup("敌人"))
+            if (node is 敌人 敌人)
+                if (!敌人Array.Contains(GetPathTo(敌人)))
+                    敌人.QueueFree();
     }
 }
