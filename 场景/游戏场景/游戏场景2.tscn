@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://brrcthapgda3m" path="res://场景/交互/传送器.tscn" id="3_5nafr"]
 [ext_resource type="Script" uid="uid://i4w7txdtgig" path="res://类/其他/切入点.cs" id="4_ehhgb"]
 [ext_resource type="PackedScene" uid="uid://o4y373egsog8" path="res://场景/玩家/玩家.tscn" id="5_6xl47"]
+[ext_resource type="PackedScene" uid="uid://dmkm1ebphafus" path="res://场景/交互/存档点.tscn" id="5_jv4bg"]
 [ext_resource type="Script" uid="uid://coemrxyt8gnd4" path="res://场景/游戏场景/主相机.cs" id="6_ngmft"]
 [ext_resource type="Texture2D" uid="uid://v6i0556s37sx" path="res://资源/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/Background/Background.png" id="7_wpd88"]
 [ext_resource type="Texture2D" uid="uid://cimuw7pggqim1" path="res://资源/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/自制/山地.png" id="8_fxlxh"]
@@ -382,6 +383,9 @@ position = Vector2(40, 168)
 script = ExtResource("4_ehhgb")
 metadata/_custom_type_script = "uid://i4w7txdtgig"
 
+[node name="存档点" parent="TileMap/交互对象" unique_id=802298724 instance=ExtResource("5_jv4bg")]
+position = Vector2(536, 64)
+
 [node name="玩家" parent="." unique_id=193318640 instance=ExtResource("5_6xl47")]
 position = Vector2(56, 160)
 
@@ -516,3 +520,6 @@ position = Vector2(520, 144)
 
 [node name="野猪3" parent="敌人" unique_id=1278453684 instance=ExtResource("11_ivass")]
 position = Vector2(632, 144)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=324896225]
+color = Color(0.6375, 0.6375, 0.6375, 1)

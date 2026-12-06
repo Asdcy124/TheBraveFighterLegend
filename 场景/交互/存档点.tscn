@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://dmkm1ebphafus"]
+
+[ext_resource type="Script" uid="uid://dojfrnys3rfx5" path="res://场景/交互/存档点.cs" id="1_mb2fk"]
+[ext_resource type="Texture2D" uid="uid://ccagwqmo22t27" path="res://资源/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/Assets/Props-Rocks.png" id="2_jwarb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d6f17"]
+size = Vector2(40, 41)
+
+[sub_resource type="Gradient" id="Gradient_25pp3"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d6f17"]
+gradient = SubResource("Gradient_25pp3")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Animation" id="Animation_7h567"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PropsRocks2:region_rect")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(48, 288, 16, 16)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PointLight2D:energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.2]
+}
+
+[sub_resource type="Animation" id="Animation_po46b"]
+resource_name = "关闭"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PropsRocks2:region_rect")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(48, 288, 16, 16)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_kq5rt"]
+resource_name = "开启"
+length = 2.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PropsRocks2:region_rect")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(192, 288, 16, 16)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PointLight2D:energy")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.2, 0.5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4yyta"]
+_data = {
+&"RESET": SubResource("Animation_7h567"),
+&"关闭": SubResource("Animation_po46b"),
+&"开启": SubResource("Animation_kq5rt")
+}
+
+[node name="存档点" type="Area2D" unique_id=802298724]
+script = ExtResource("1_mb2fk")
+metadata/_custom_type_script = "uid://dgmxu7lnsefp1"
+
+[node name="PropsRocks" type="Sprite2D" parent="." unique_id=107354471]
+position = Vector2(0, -40)
+texture = ExtResource("2_jwarb")
+region_enabled = true
+region_rect = Rect2(5, 82, 56, 78)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1098964967]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_d6f17")
+
+[node name="PropsRocks2" type="Sprite2D" parent="." unique_id=550942622]
+position = Vector2(0.5, -48)
+texture = ExtResource("2_jwarb")
+region_enabled = true
+region_rect = Rect2(48, 288, 16, 16)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1330144495]
+position = Vector2(0.5, -48)
+enabled = false
+color = Color(0.105867445, 0.7597691, 0.873546, 1)
+energy = 1.2
+texture = SubResource("GradientTexture2D_d6f17")
+texture_scale = 4.0
+
+[node name="动画播放器" type="AnimationPlayer" parent="." unique_id=1692539063]
+callback_mode_process = 0
+libraries/ = SubResource("AnimationLibrary_4yyta")
+autoplay = &"关闭"

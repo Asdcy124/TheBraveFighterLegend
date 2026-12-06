@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://blx07ayjxqy8d"]
+
+[ext_resource type="Shader" uid="uid://drk6s6ldq8br8" path="res://资源/自定义资源/暗角.gdshader" id="1_8td2i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k8pvq"]
+shader = ExtResource("1_8td2i")
+shader_parameter/alpha = 0.215
+shader_parameter/inner_radius = 0.82
+shader_parameter/outer_radius = 1.285
+
+[node name="暗角" type="CanvasLayer" unique_id=660835919]
+layer = 10
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=998018811]
+material = SubResource("ShaderMaterial_k8pvq")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

@@ -1422,12 +1422,11 @@ one_shot = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1215153185]
 
-[node name="状态面板" parent="CanvasLayer" unique_id=926067986 node_paths=PackedStringArray("统计信息") instance=ExtResource("8_dmjsp")]
+[node name="状态面板" parent="CanvasLayer" unique_id=926067986 instance=ExtResource("8_dmjsp")]
 offset_left = 5.0
 offset_top = 5.0
 offset_right = 93.0
 offset_bottom = 31.0
-"统计信息" = NodePath("")
 
 [node name="交互按钮" type="Button" parent="CanvasLayer" unique_id=1922547211]
 visible = false

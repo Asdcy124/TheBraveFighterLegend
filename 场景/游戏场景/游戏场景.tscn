@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://go6siwrdxg35" path="res://资源/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/自制/树林.png" id="6_fh1cb"]
 [ext_resource type="Texture2D" uid="uid://but2jx4qqhw8t" path="res://资源/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/Assets/Tiles.png" id="7_knhg3"]
 [ext_resource type="PackedScene" uid="uid://du1go1awk8wpu" path="res://敌人/野猪/野猪.tscn" id="9_u1a0x"]
+[ext_resource type="PackedScene" uid="uid://dmkm1ebphafus" path="res://场景/交互/存档点.tscn" id="12_q5vi6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0jjxs"]
 texture = ExtResource("1_g47tw")
@@ -399,6 +400,9 @@ visible = false
 position = Vector2(2176, 160)
 script = ExtResource("4_6pmij")
 metadata/_custom_type_script = "uid://i4w7txdtgig"
+
+[node name="存档点" parent="TileMap" unique_id=802298724 instance=ExtResource("12_q5vi6")]
+position = Vector2(1584, 40)
 
 [node name="玩家" parent="." unique_id=193318640 instance=ExtResource("2_ptsbx")]
 position = Vector2(171, 94)
