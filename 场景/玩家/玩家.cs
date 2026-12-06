@@ -46,7 +46,7 @@ public partial class 玩家 : CharacterBody2D, I_状态机
         受击无敌时间 = GetNode<Timer>("受击无敌时间");
         受击框 = GetNode<受击框>("动画精灵/受击框");
 
-        统计信息 = GetNode<统计信息>("统计信息");
+        统计信息 = Game.全局单例.GetNode<统计信息>("统计信息");
 
         交互按钮 = GetNode<Button>("CanvasLayer/交互按钮");
     }

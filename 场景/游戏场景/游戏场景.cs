@@ -5,6 +5,14 @@ using System.Linq;
 
 public partial class 游戏场景 : Node2D
 {
+    public 玩家 玩家;
+
+    public override void _Ready()
+    {
+        玩家 = GetNode<玩家>("玩家");
+    }
+
+
     public void On_测试传送_BodyEntered(Node2D body)
     {
         if (body is 玩家 player)
@@ -22,11 +30,11 @@ public partial class 游戏场景 : Node2D
 
     public Dictionary 转为字典()
     {
-        Array<NodePath> 敌人Array = new Array<NodePath>();
+        Array<string> 敌人Array = new Array<string>();
         foreach (Node node in GetTree().GetNodesInGroup("敌人"))
             if (node is 敌人 敌人)
             {
-                GD.Print(敌人.Name);
+                //GD.Print(敌人.Name);
                 敌人Array.Add(GetPathTo(敌人));//!!!!!注意是Add()
             }
 
@@ -35,7 +43,7 @@ public partial class 游戏场景 : Node2D
 
     public void 载入字典(Dictionary 载入的字典)
     {
-        Array<NodePath> 敌人Array = 载入的字典["敌人Array"].As<Array<NodePath>>();
+        Array<string> 敌人Array = 载入的字典["敌人Array"].As<Array<string>>();
         foreach (Node node in GetTree().GetNodesInGroup("敌人"))
             if (node is 敌人 敌人)
                 if (!敌人Array.Contains(GetPathTo(敌人)))

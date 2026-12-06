@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 using System;
 
 [GlobalClass]
@@ -24,5 +25,19 @@ public partial class 统计信息 : Node
         当前生命值 = 最大生命值;
     }
 
+    public Dictionary 转为字典()
+    {
+        return new Dictionary
+        {
+            {"最大生命值",最大生命值},
+            {"当前生命值",当前生命值}
+        };
+    }
+
+    public void 载入字典(Dictionary 载入的字典)
+    {
+        最大生命值 = (int)载入的字典["最大生命值"];
+        当前生命值 = (int)载入的字典["当前生命值"];
+    }
 
 }

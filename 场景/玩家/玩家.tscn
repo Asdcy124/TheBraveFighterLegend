@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://bjxkoo40kyvfw" path="res://资源/generic_char_v0.2/generic_char_v0.2/png/green/char_green_2.png" id="3_63w52"]
 [ext_resource type="Script" uid="uid://cg8hxid2h3ebs" path="res://类/战斗相关/受击框.cs" id="4_2pnob"]
 [ext_resource type="Script" uid="uid://dnc3tcucc767l" path="res://类/战斗相关/攻击框.cs" id="4_gpyyr"]
-[ext_resource type="Script" uid="uid://bm8won1clbgc8" path="res://类/战斗相关/统计信息.cs" id="7_qpola"]
 [ext_resource type="PackedScene" uid="uid://bty4wubib7v6m" path="res://场景/UI/状态面板.tscn" id="8_dmjsp"]
 [ext_resource type="Texture2D" uid="uid://bs5dvpo786mol" path="res://资源/gdb-gamepad-2(all)/gdb-keyboard-2.png" id="9_s8p86"]
 
@@ -1418,11 +1417,6 @@ one_shot = true
 script = ExtResource("3_2pksg")
 metadata/_custom_type_script = "uid://b2vwono5egeyu"
 
-[node name="统计信息" type="Node" parent="." unique_id=281354464]
-script = ExtResource("7_qpola")
-"最大生命值" = 10
-metadata/_custom_type_script = "uid://bm8won1clbgc8"
-
 [node name="受击无敌时间" type="Timer" parent="." unique_id=204553803]
 one_shot = true
 
@@ -1433,7 +1427,7 @@ offset_left = 5.0
 offset_top = 5.0
 offset_right = 93.0
 offset_bottom = 31.0
-"统计信息" = NodePath("../../统计信息")
+"统计信息" = NodePath("")
 
 [node name="交互按钮" type="Button" parent="CanvasLayer" unique_id=1922547211]
 visible = false

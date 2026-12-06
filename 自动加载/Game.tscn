@@ -1,9 +1,15 @@
 [gd_scene format=3 uid="uid://tik5espmc8mu"]
 
 [ext_resource type="Script" uid="uid://bkhfpmxxkqm7b" path="res://自动加载/Game.cs" id="1_bfbvn"]
+[ext_resource type="Script" uid="uid://bm8won1clbgc8" path="res://类/战斗相关/统计信息.cs" id="2_nk8f7"]
 
 [node name="Game" type="Node" unique_id=1602200757]
 script = ExtResource("1_bfbvn")
+
+[node name="统计信息" type="Node" parent="." unique_id=1126996358]
+script = ExtResource("2_nk8f7")
+"最大生命值" = 10
+metadata/_custom_type_script = "uid://bm8won1clbgc8"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=759630453]
 layer = 99
