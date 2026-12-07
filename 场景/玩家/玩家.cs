@@ -49,6 +49,7 @@ public partial class 玩家 : CharacterBody2D, I_状态机
         统计信息 = Game.全局单例.GetNode<统计信息>("统计信息");
 
         交互按钮 = GetNode<Button>("CanvasLayer/交互按钮");
+        游戏结束界面 = GetNode<游戏结束界面>("CanvasLayer/游戏结束界面");
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -262,6 +263,7 @@ public partial class 玩家 : CharacterBody2D, I_状态机
                 break;
         }
 
+        动画精灵.Animation = 动画播放器.CurrentAnimation;
         动画精灵.Play();
         Is切换状态后第一帧 = true;
     }
@@ -514,6 +516,8 @@ public partial class 玩家 : CharacterBody2D, I_状态机
         受击框.Monitorable = false;
         受击框.Hide();
         GD.Print("啊~ 我死了~");
+
+        游戏结束界面.显示游戏结束界面();
     }
     #endregion
 
@@ -521,6 +525,8 @@ public partial class 玩家 : CharacterBody2D, I_状态机
     public 交互 当前交互对象;
     public Button 交互按钮;
     public void On_交互按钮_ButtonUp() => 当前交互对象?.发射交互触发信号();
+
+    public 游戏结束界面 游戏结束界面;
     #endregion
 
 }

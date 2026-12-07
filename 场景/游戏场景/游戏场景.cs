@@ -10,6 +10,7 @@ public partial class 游戏场景 : Node2D
     public override void _Ready()
     {
         玩家 = GetNode<玩家>("玩家");
+        
     }
     public override void _UnhandledInput(InputEvent @event)
     {

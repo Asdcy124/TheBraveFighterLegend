@@ -78,8 +78,10 @@ public partial class 敌人 : CharacterBody2D, I_状态机
     #endregion
 
     #region 战斗相关
+    [Signal] public delegate void 死亡信号EventHandler();
     public virtual void 死亡()
     {
+        this.EmitSignal(SignalName.死亡信号);
         QueueFree();
     }
     #endregion

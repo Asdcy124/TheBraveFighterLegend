@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://v6i0556s37sx" path="res://资源/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/Background/Background.png" id="7_wpd88"]
 [ext_resource type="Texture2D" uid="uid://cimuw7pggqim1" path="res://资源/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/自制/山地.png" id="8_fxlxh"]
 [ext_resource type="Texture2D" uid="uid://go6siwrdxg35" path="res://资源/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/自制/树林.png" id="9_0yaho"]
+[ext_resource type="Script" uid="uid://7on1nfajpc1i" path="res://场景/游戏场景/临时.cs" id="11_3eh7a"]
 [ext_resource type="PackedScene" uid="uid://du1go1awk8wpu" path="res://敌人/野猪/野猪.tscn" id="11_ivass"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0jjxs"]
@@ -511,6 +512,7 @@ centered = false
 region_rect = Rect2(112, 0, 96, 256)
 
 [node name="敌人" type="Node2D" parent="." unique_id=224323027]
+script = ExtResource("11_3eh7a")
 
 [node name="野猪" parent="敌人" unique_id=754477548 instance=ExtResource("11_ivass")]
 position = Vector2(392, 144)
@@ -523,3 +525,7 @@ position = Vector2(632, 144)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=324896225]
 color = Color(0.6375, 0.6375, 0.6375, 1)
+
+[connection signal="死亡信号" from="敌人/野猪" to="敌人" method="On_野猪_死亡信号"]
+[connection signal="死亡信号" from="敌人/野猪2" to="敌人" method="On_野猪_死亡信号"]
+[connection signal="死亡信号" from="敌人/野猪3" to="敌人" method="On_野猪_死亡信号"]

@@ -44,6 +44,32 @@ public partial class Game : Node
         转场黑幕.Color = 转场黑幕.Color with { A = 0 };
     }
 
+    public async void 切换场景(string 路径)
+    {
+        var 场景树 = GetTree();
+        场景树.Paused = true;
+
+        var 补间动画 = CreateTween();
+        补间动画.SetPauseMode(Tween.TweenPauseMode.Process);
+        补间动画.TweenProperty(转场黑幕, "color:a", 1, 1);
+        await ToSignal(补间动画, Tween.SignalName.Finished);
+
+        string 旧场景名称 = 场景树.CurrentScene.SceneFilePath.GetFile().GetBaseName();
+        游戏场景状态[旧场景名称] = (场景树.CurrentScene as 游戏场景)?.转为字典();
+
+        场景树.ChangeSceneToFile(路径);
+        await ToSignal(场景树, SceneTree.SignalName.TreeChanged);
+
+        string 新场景名称 = 场景树.CurrentScene.SceneFilePath.GetFile().GetBaseName();
+        if (游戏场景状态.ContainsKey(新场景名称))
+            (场景树.CurrentScene as 游戏场景).载入字典(游戏场景状态[新场景名称]);
+
+        场景树.Paused = false;
+        补间动画 = CreateTween();
+        补间动画.TweenProperty(转场黑幕, "color:a", 0, 1);
+    }
+
+
     public async void 切换场景(string 路径, string 切入点)
     {
         var 场景树 = GetTree();
@@ -55,7 +81,7 @@ public partial class Game : Node
         await ToSignal(补间动画, Tween.SignalName.Finished);
 
         string 旧场景名称 = 场景树.CurrentScene.SceneFilePath.GetFile().GetBaseName();
-        游戏场景状态[旧场景名称] = (场景树.CurrentScene as 游戏场景).转为字典();
+        游戏场景状态[旧场景名称] = (场景树.CurrentScene as 游戏场景)?.转为字典();
 
         场景树.ChangeSceneToFile(路径);
         await ToSignal(场景树, SceneTree.SignalName.TreeChanged);
