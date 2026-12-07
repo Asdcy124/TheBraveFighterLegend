@@ -1,0 +1,27 @@
+[gd_resource type="Theme" format=3 uid="uid://7v33pd5o6l46"]
+
+[ext_resource type="Texture2D" uid="uid://dxdpgaeev27j1" path="res://资源/Legacy-Fantasy - High Forest 2.0/Legacy-Fantasy - High Forest 2.3/HUD/Base-01.png" id="1_x2dor"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_buwrg"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1wym2"]
+texture = ExtResource("1_x2dor")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+region_rect = Rect2(94, 14, 20, 20)
+
+[resource]
+Button/colors/font_outline_color = Color(0, 0, 0, 0.72156864)
+Button/colors/font_pressed_color = Color(1, 1, 1, 0.62352943)
+Button/constants/outline_size = 6
+Button/styles/disabled = SubResource("StyleBoxEmpty_buwrg")
+Button/styles/focus = SubResource("StyleBoxTexture_1wym2")
+Button/styles/hover = SubResource("StyleBoxEmpty_buwrg")
+Button/styles/normal = SubResource("StyleBoxEmpty_buwrg")
+Button/styles/pressed = SubResource("StyleBoxEmpty_buwrg")

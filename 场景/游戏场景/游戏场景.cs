@@ -11,6 +11,11 @@ public partial class 游戏场景 : Node2D
     {
         玩家 = GetNode<玩家>("玩家");
     }
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (@event.IsActionPressed("ui_cancel"))
+            Game.全局单例.回到标题界面();
+    }
 
 
     public void On_测试传送_BodyEntered(Node2D body)

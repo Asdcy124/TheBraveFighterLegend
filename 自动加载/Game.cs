@@ -87,7 +87,7 @@ public partial class Game : Node
         await ToSignal(补间动画, Tween.SignalName.Finished);
 
         string 旧场景名称 = 场景树.CurrentScene.SceneFilePath.GetFile().GetBaseName();
-        游戏场景状态[旧场景名称] = (场景树.CurrentScene as 游戏场景).转为字典();
+        游戏场景状态[旧场景名称] = (场景树.CurrentScene as 游戏场景)?.转为字典();
 
         场景树.ChangeSceneToFile(路径);
         await ToSignal(场景树, SceneTree.SignalName.TreeChanged);
@@ -147,13 +147,20 @@ public partial class Game : Node
         切换场景((string)数据["场景路径"], (float)玩家位置["X"], (float)玩家位置["Y"]);
     }
 
-    public override void _UnhandledInput(InputEvent @event)
+    public void 新的开始()
     {
-        if (@event.IsActionPressed("ui_cancel"))
-            加载游戏();
+        GetTree().ChangeSceneToFile("res://场景/游戏场景/游戏场景.tscn");
+        统计信息.当前生命值 = 统计信息.最大生命值;
     }
 
+    public void 回到标题界面()
+    {
+        GetTree().ChangeSceneToFile("res://场景/UI/标题界面.tscn");
+    }
 
+    public bool Is存在存档文件() => FileAccess.FileExists(存档文件的路径);
     #endregion
+
+
 
 }

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="TheBraveFighterLegend"
-run/main_scene="uid://b5u2eynn4ql5o"
+run/main_scene="uid://bmc42rdk6uujw"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="uid://hgujprlu71d6"
 

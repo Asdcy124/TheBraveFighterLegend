@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://du1go1awk8wpu" path="res://敌人/野猪/野猪.tscn" id="9_u1a0x"]
 [ext_resource type="PackedScene" uid="uid://dmkm1ebphafus" path="res://场景/交互/存档点.tscn" id="12_q5vi6"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0jjxs"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q5vi6"]
 texture = ExtResource("1_g47tw")
 1:2/0 = 0
 1:2/0/terrain_set = 0
@@ -355,7 +355,7 @@ terrain_set_0/terrain_0/name = "树干"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 terrain_set_0/terrain_1/name = "树叶"
 terrain_set_0/terrain_1/color = Color(0.5, 0.4375, 0.25, 1)
-sources/0 = SubResource("TileSetAtlasSource_0jjxs")
+sources/0 = SubResource("TileSetAtlasSource_q5vi6")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rx6n1"]
 size = Vector2(30, 32)
