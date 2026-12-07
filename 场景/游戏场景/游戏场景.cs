@@ -10,8 +10,13 @@ public partial class 游戏场景 : Node2D
     public override void _Ready()
     {
         玩家 = GetNode<玩家>("玩家");
-        
+        移动端虚拟按键.全局单例.Show();
     }
+    public override void _ExitTree()
+    {
+        移动端虚拟按键.全局单例.Hide();
+    }
+
     public override void _UnhandledInput(InputEvent @event)
     {
         if (@event.IsActionPressed("ui_cancel"))

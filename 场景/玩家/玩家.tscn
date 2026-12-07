@@ -1452,6 +1452,8 @@ centered = false
 [node name="游戏结束界面" parent="CanvasLayer" unique_id=580812645 instance=ExtResource("9_qtkja")]
 visible = false
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=868327355]
+
 [connection signal="受击" from="动画精灵/受击框" to="." method="On_受击框_受击"]
 [connection signal="timeout" from="受击无敌时间" to="." method="On_受击无敌时间_Timeout"]
 [connection signal="button_up" from="CanvasLayer/交互按钮" to="." method="On_交互按钮_ButtonUp"]

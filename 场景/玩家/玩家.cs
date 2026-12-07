@@ -517,6 +517,7 @@ public partial class 玩家 : CharacterBody2D, I_状态机
         受击框.Hide();
         GD.Print("啊~ 我死了~");
 
+        移动端虚拟按键.全局单例.Hide();
         游戏结束界面.显示游戏结束界面();
     }
     #endregion
